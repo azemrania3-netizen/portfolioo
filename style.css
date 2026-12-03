@@ -1,0 +1,115 @@
+/* ===== Couleurs (variables CSS) ===== */
+:root {
+  --fond: #fff0f6;
+  --texte: #4a1d3a;
+  --gris: #8a5a76;
+  --couleur-principale: #ff5fa2;
+  --bordeaux: rgba(128, 0, 32, .35);
+  --doux: #ffd6e8;
+  --blanc: #ffffff;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--fond); color: var(--texte); line-height: 1.7; }
+main { max-width: 1000px; margin: auto; padding: 1.5rem; }
+section { margin: 3rem 0; }
+h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 1rem; }
+h2 { font-size: 1.7rem; margin-bottom: 1.2rem; }
+h3 { margin-bottom: .5rem; }
+p { margin-bottom: .8rem; color: var(--gris); }
+a { color: var(--couleur-principale); transition: color .2s; }
+a:hover { color: var(--texte); }
+img { max-width: 100%; display: block; }
+
+/* ===== En-tête et pied de page (Flexbox) ===== */
+header, footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.5rem; background: var(--blanc); }
+header { border-bottom: 3px solid var(--doux); }
+footer { border-top: 3px solid var(--doux); margin-top: 3rem; }
+footer p { margin: 0; }
+footer a { margin-right: .6rem; }
+.logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--couleur-principale); }
+nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+nav a { text-decoration: none; color: var(--texte); padding: .4rem 1rem; border-radius: 20px; transition: background .2s, color .2s; }
+nav a:hover, nav a.actif { background: var(--couleur-principale); color: var(--blanc); }
+
+/* ===== Boutons ===== */
+.bouton { display: inline-block; padding: .7rem 1.6rem; border: 2px solid var(--couleur-principale); border-radius: 30px; background: var(--couleur-principale); color: var(--blanc); font: 500 1rem 'Poppins', sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.bouton:hover { color: var(--blanc); transform: translateY(-3px); box-shadow: 0 8px 18px rgba(255, 95, 162, .35); }
+
+/* ===== Accueil ===== */
+.hero { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+.hero > div { flex: 1; min-width: 260px; }
+/* ===== Photo de profil : effet au survol ===== */
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 6px solid var(--doux);
+
+  transition: box-shadow .3s ease, transform .3s ease;
+}
+
+.photo { text-align: center; }
+
+/* Souris SUR la photo : ombre rose légère */
+.avatar:hover {
+  box-shadow: 0 10px 30px var(--bordeaux);
+  transform: scale(1.03);
+}
+
+/* Le texte sous la photo : caché au début */
+.photo figcaption {
+  margin-top: .8rem;
+  font-size: .9rem;
+  font-style: italic;               /* italique */
+  color: var(--couleur-principale); /* rose */
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;             /* la souris ne "voit" pas le texte */
+}
+
+/* Il apparaît seulement quand la souris est sur l'image */
+.avatar:hover + figcaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+.slogan { font-size: 1.2rem; font-weight: 500; color: var(--couleur-principale); }
+.chiffre { text-align: center; }
+.compteur { font-size: 3rem; font-weight: 700; color: var(--couleur-principale); }
+
+/* ===== Grille et cartes (CSS Grid) ===== */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.carte { background: var(--blanc); border: 2px solid var(--doux); border-radius: 20px; padding: 1.5rem; transition: transform .25s, border-color .25s; }
+.carte:hover { transform: translateY(-6px); border-color: var(--couleur-principale); }
+.carte img { border-radius: 12px; margin-bottom: .8rem; }
+.techno { color: var(--couleur-principale); }
+
+/* ===== Compétences ===== */
+.niveaux { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem 2rem; }
+label { display: block; font-weight: 500; }
+progress { width: 100%; height: 12px; accent-color: var(--couleur-principale); }
+.frise { list-style: none; padding-left: 1.5rem; border-left: 3px solid var(--doux); }
+.frise li { position: relative; margin-bottom: 1.2rem; }
+.frise li::before { content: ""; position: absolute; left: -2.15rem; top: .5rem; width: 14px; height: 14px; border-radius: 50%; background: var(--couleur-principale); }
+
+/* ===== Formulaire ===== */
+.deux-colonnes { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: start; }
+.champ { margin-bottom: 1rem; }
+input, select, textarea { width: 100%; padding: .7rem; font: inherit; color: var(--texte); background: var(--blanc); border: 2px solid var(--doux); border-radius: 12px; transition: border-color .2s; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--couleur-principale); }
+.erreur { display: block; min-height: 1.3em; color: #e0245e; font-size: .9rem; }
+.confirmation { color: #1a9d6a; font-weight: 500; margin-top: .8rem; }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .deux-colonnes { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  header, footer { flex-direction: column; text-align: center; }
+  .hero { justify-content: center; text-align: center; }
+  .niveaux { grid-template-columns: 1fr; }
+}
